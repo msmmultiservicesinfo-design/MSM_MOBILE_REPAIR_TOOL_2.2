@@ -23,6 +23,6 @@ exe = EXE(
     upx=False,
     console=False,
     disable_windowed_traceback=False,
-    icon="assets/msm_icon.ico",
+    icon="msm_icon.ico",
     version="installer/version_info.txt",
 )
