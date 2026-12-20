@@ -1,0 +1,17 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(2,2,0,0), prodvers=(2,2,0,0),
+    mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0,0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('CompanyName', 'MSM, LDA'),
+      StringStruct('FileDescription', 'MSM Mobile Repair Tool'),
+      StringStruct('FileVersion', '2.2.0.0'),
+      StringStruct('InternalName', 'MSM_MOBILE_REPAIR_TOOL'),
+      StringStruct('OriginalFilename', 'MSM_MOBILE_REPAIR_TOOL.exe'),
+      StringStruct('ProductName', 'MSM MOBILE REPAIR TOOL'),
+      StringStruct('ProductVersion', '2.2.0.0'),
+      StringStruct('LegalCopyright', 'Copyright (C) 2026 MSM, LDA. All rights reserved.')
+    ])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

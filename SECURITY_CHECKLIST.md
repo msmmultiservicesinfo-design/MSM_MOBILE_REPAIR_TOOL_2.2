@@ -1,0 +1,12 @@
+# Checklist obrigatório antes de produção
+- [ ] PostgreSQL gerido, TLS, firewall e backups fora do servidor.
+- [ ] Segredos em secret manager; nunca no repositório ou instalador.
+- [ ] HTTPS obrigatório; rate limiting, bloqueio de tentativas e MFA para administradores.
+- [ ] Política de password, recuperação segura e revogação de sessões.
+- [ ] Revisão independente de autenticação, autorização, SQL, CORS e logging.
+- [ ] Termos, política de privacidade, consentimento e retenção de dados de clientes.
+- [ ] Plano de recuperação testado e restauração verificada.
+- [ ] Certificado de assinatura de código OV/EV emitido por CA reconhecida.
+- [ ] Assinar EXE/MSI e actualizador; timestamp e verificação de assinatura.
+- [ ] Build reproduzível, antivírus/SmartScreen e testes em Windows 10/11.
+- [ ] Não colocar chaves privadas no código-fonte nem no instalador.
