@@ -1,0 +1,70 @@
+
+name: Integrar projecto MSM corrigido
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+
+      - name: Extrair e integrar projecto
+        shell: bash
+        run: |
+          python - <<'PY'
+          import zipfile
+          import shutil
+          from pathlib import Path
+
+          archive = Path("MSM_MOBILE_REPAIR_TOOL_2.2_CORRIGIDO.zip")
+          temp = Path("temp_msm")
+
+          if not archive.exists():
+              raise SystemExit("ZIP corrigido nao encontrado.")
+
+          with zipfile.ZipFile(archive) as z:
+              z.extractall(temp)
+
+          source = temp / "MSM_MOBILE_REPAIR_TOOL_2.2-main"
+
+          if not (source / "main.py").exists():
+              raise SystemExit("Estrutura do projecto invalida.")
+
+          if not (source / "ui" / "main_window.py").exists():
+              raise SystemExit("Modulo UI em falta.")
+
+          if not (source / "core" / "database.py").exists():
+              raise SystemExit("Modulo CORE em falta.")
+
+          for item in source.iterdir():
+              if item.name == ".github":
+                  continue
+
+              target = Path(item.name)
+
+              if item.is_dir():
+                  shutil.copytree(
+                      item, target, dirs_exist_ok=True
+                  )
+              else:
+                  shutil.copy2(item, target)
+
+          print("Projecto MSM integrado com sucesso.")
+          PY
+
+      - name: Guardar alteracoes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrar projecto MSM corrigido 2.2"
+            git push
+          fi
